@@ -18,5 +18,5 @@ def result_for_team(match: TeamFormMatch, team_id: int) -> ResultChar | None:
     if match.home_team_id == team_id:
         return result_char(match.home_score, match.away_score)
     if match.away_team_id == team_id:
-        return result_char(match.home_score, match.away_score)
+        return result_char(match.away_score, match.home_score)
     return None

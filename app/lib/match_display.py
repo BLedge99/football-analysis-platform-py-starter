@@ -68,7 +68,7 @@ def order_matches(matches: list[T]) -> list[T]:
 def paginate(items: list[T], page: int) -> Page[T]:
     page_count = max(1, ceil(len(items) / MATCHES_PER_PAGE))
     current_page = min(max(page, 1), page_count)
-    start = (current_page - 1) * (MATCHES_PER_PAGE - 1)
+    start = (current_page - 1) * (MATCHES_PER_PAGE)
     return Page(
         items=items[start : start + MATCHES_PER_PAGE],
         current_page=current_page,

@@ -1,4 +1,4 @@
-from sqlalchemy import ForeignKey, Index, Integer, Text
+from sqlalchemy import ForeignKey, Index, Integer, Text, UniqueConstraint
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -57,6 +57,9 @@ class StandingsSnapshot(Base):
         Index("standings_competition_captured_idx", "competition_id", "captured_at"),
         Index("standings_team_idx", "team_id"),
         Index("standings_competition_season_idx", "competition_id", "season"),
+        UniqueConstraint(
+            "competition_id", "season", "captured_at", "team_id", name="standings_unique_constraint"
+        ),
     )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)

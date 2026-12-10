@@ -1,0 +1,12 @@
+alembic
+fastapi
+httpx
+jinja2
+pydantic-settings
+python-multipart
+sqlalchemy>=2.0
+uvicorn[standard]
+
+[dev]
+pytest
+ruff

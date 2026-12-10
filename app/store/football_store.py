@@ -206,8 +206,7 @@ def insert_standings_snapshot(
     if not rows:
         return
 
-    session.execute(
-        insert(StandingsSnapshot),
+    statement = insert(StandingsSnapshot).values(
         [
             {
                 "competition_id": competition_id,
@@ -225,7 +224,28 @@ def insert_standings_snapshot(
                 "goal_difference": _field(row, "goal_difference"),
             }
             for row in rows
-        ],
+        ]
+    )
+    session.execute(
+        statement.on_conflict_do_update(
+            index_elements=[
+                StandingsSnapshot.competition_id,
+                StandingsSnapshot.season,
+                StandingsSnapshot.captured_at,
+                StandingsSnapshot.team_id,
+            ],
+            set_={
+                "position": statement.excluded.position,
+                "played_games": statement.excluded.played_games,
+                "won": statement.excluded.won,
+                "draw": statement.excluded.draw,
+                "lost": statement.excluded.lost,
+                "points": statement.excluded.points,
+                "goals_for": statement.excluded.goals_for,
+                "goals_against": statement.excluded.goals_against,
+                "goal_difference": statement.excluded.goal_difference,
+            },
+        )
     )
 
 

@@ -1,6 +1,9 @@
 from __future__ import annotations
 
 from datetime import datetime
+from app.lib.match_display import status_label
+
+__all__ = ["status_label", "format_signed", "season_label", "kickoff_time", "kickoff_date"]
 
 
 def format_signed(value: int | float) -> str:
@@ -23,15 +26,3 @@ def kickoff_time(value: str) -> str:
 
 def kickoff_date(value: str) -> str:
     return _parse_utc(value).strftime("%d %b %Y")
-
-
-def status_label(status: str) -> str:
-    if status == "FINISHED":
-        return "FT"
-    if status == "IN_PLAY":
-        return "Live"
-    if status == "PAUSED":
-        return "HT"
-    if status in {"TIMED", "SCHEDULED"}:
-        return ""
-    return status.lower()
