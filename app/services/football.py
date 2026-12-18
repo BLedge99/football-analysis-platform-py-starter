@@ -7,10 +7,12 @@ from sqlalchemy.orm import Session
 
 from app.db.models import Competition
 from app.lib.competitions import TRACKED_COMPETITIONS
+from app.lib.stats import calculate_stats
 from app.store.football_store import (
     read_available_seasons,
     read_finished_matches_for_season,
     read_latest_standings,
+    read_standings_for_season,
     read_matches,
     read_team_detail,
     read_team_form,
@@ -66,7 +68,7 @@ def get_stats_data(
             "name": code,
             "availableSeasons": [],
             "resolvedSeason": None,
-            "matches": [],
+            "rows": [],
         }
 
     available_seasons = read_available_seasons(session, competition.id)
@@ -77,11 +79,12 @@ def get_stats_data(
     else:
         resolved_season = None
     matches = read_finished_matches_for_season(session, competition.id, resolved_season)
+    standings = read_standings_for_season(session, competition.id, resolved_season)
 
     return {
         "code": code,
         "name": competition.name,
         "availableSeasons": available_seasons,
         "resolvedSeason": resolved_season,
-        "matches": matches,
+        "rows" : calculate_stats(standings, matches),
     }

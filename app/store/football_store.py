@@ -281,6 +281,25 @@ def read_matches(session: Session, competition_id: int) -> list[MatchView]:
     return [_from_mapping(MatchView, row) for row in session.execute(statement).mappings()]
 
 
+def standings_select():
+    return select(
+        StandingsSnapshot.team_id.label("team_id"),
+        Team.name.label("team_name"),
+        Team.short_name.label("team_short_name"),
+        Team.tla.label("team_tla"),
+        Team.crest_url.label("crest"),
+        StandingsSnapshot.position.label("position"),
+        StandingsSnapshot.played_games.label("played_games"),
+        StandingsSnapshot.won.label("won"),
+        StandingsSnapshot.draw.label("draw"),
+        StandingsSnapshot.lost.label("lost"),
+        StandingsSnapshot.points.label("points"),
+        StandingsSnapshot.goals_for.label("goals_for"),
+        StandingsSnapshot.goals_against.label("goals_against"),
+        StandingsSnapshot.goal_difference.label("goal_difference"),
+    ).join(Team, StandingsSnapshot.team_id == Team.id)
+
+
 def read_latest_standings(session: Session, competition_id: int) -> list[StandingRow]:
     latest_nonempty_snapshot = (
         select(func.max(StandingsSnapshot.captured_at))
@@ -293,26 +312,41 @@ def read_latest_standings(session: Session, competition_id: int) -> list[Standin
         .scalar_subquery()
     )
     statement = (
-        select(
-            StandingsSnapshot.team_id.label("team_id"),
-            Team.name.label("team_name"),
-            Team.short_name.label("team_short_name"),
-            Team.tla.label("team_tla"),
-            Team.crest_url.label("crest"),
-            StandingsSnapshot.position.label("position"),
-            StandingsSnapshot.played_games.label("played_games"),
-            StandingsSnapshot.won.label("won"),
-            StandingsSnapshot.draw.label("draw"),
-            StandingsSnapshot.lost.label("lost"),
-            StandingsSnapshot.points.label("points"),
-            StandingsSnapshot.goals_for.label("goals_for"),
-            StandingsSnapshot.goals_against.label("goals_against"),
-            StandingsSnapshot.goal_difference.label("goal_difference"),
-        )
-        .join(Team, StandingsSnapshot.team_id == Team.id)
+        standings_select()
         .where(
             and_(
                 StandingsSnapshot.competition_id == competition_id,
+                StandingsSnapshot.captured_at == latest_nonempty_snapshot,
+            )
+        )
+        .order_by(StandingsSnapshot.position)
+    )
+    return [_from_mapping(StandingRow, row) for row in session.execute(statement).mappings()]
+
+
+def read_standings_for_season(
+    session: Session, competition_id: int, season: int | None
+) -> list[StandingRow]:
+    season_filter = (
+        StandingsSnapshot.season.is_(None) if season is None else StandingsSnapshot.season == season
+    )
+    latest_nonempty_snapshot = (
+        select(func.max(StandingsSnapshot.captured_at))
+        .where(
+            and_(
+                StandingsSnapshot.competition_id == competition_id,
+                season_filter,
+                StandingsSnapshot.played_games > 0,
+            )
+        )
+        .scalar_subquery()
+    )
+    statement = (
+        _standings_select()
+        .where(
+            and_(
+                StandingsSnapshot.competition_id == competition_id,
+                season_filter,
                 StandingsSnapshot.captured_at == latest_nonempty_snapshot,
             )
         )
@@ -428,3 +462,4 @@ def read_available_seasons(session: Session, competition_id: int) -> list[int]:
         .order_by(desc(Match.season))
     )
     return list(session.execute(statement).scalars())
+
