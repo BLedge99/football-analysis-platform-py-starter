@@ -50,7 +50,7 @@ def test_clean_sheets() -> None:
         create_test_match(3, 4, 0, 0),
         create_test_match(5, 6, 1, 2),
     ]
-    assert calculate_clean_sheets(matches) == {1: 1, 3: 1, 4: 1, 5: 0, 6: 0}
+    assert calculate_clean_sheets(matches) == {1: 1, 2: 0, 3: 1, 4: 1, 5: 0, 6: 0}
 
 
 def test_stats() -> None:

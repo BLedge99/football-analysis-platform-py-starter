@@ -52,9 +52,9 @@ def average(total: int, count: int) -> float:
 
 def calculate_clean_sheets(matches: Iterable[SeasonMatch]) -> dict[int, int]:
     count: dict[int, int] = {}
-    count.setdefault(match.home_team_id, 0)
-    count.setdefault(match.away_team_id, 0)
     for match in matches:
+        count.setdefault(match.home_team_id, 0)
+        count.setdefault(match.away_team_id, 0)
         if match.away_score == 0:
             count[match.home_team_id] = count.get(match.home_team_id, 0) + 1
         if match.home_score == 0:
