@@ -84,9 +84,7 @@ def stats(request: Request, session: Session = Depends(get_session)):
 @router.get("/teams/{team_id}/stats")
 def team_stats(team_id: int, request: Request, session: Session = Depends(get_session)):
     competition = parse_competition(request.query_params.get("competition"))
-    season, default_to_latest = _parse_stats_season(
-        request.query_params.get("season")
-    )
+    season, default_to_latest = _parse_stats_season(request.query_params.get("season"))
     stats_data = get_stats_data(
         session,
         competition,

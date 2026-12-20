@@ -86,5 +86,5 @@ def get_stats_data(
         "name": competition.name,
         "availableSeasons": available_seasons,
         "resolvedSeason": resolved_season,
-        "rows" : calculate_stats(standings, matches),
+        "rows": calculate_stats(standings, matches),
     }

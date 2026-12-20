@@ -1,6 +1,7 @@
 from app.lib.stats import calculate_clean_sheets, calculate_stats
 from app.store.football_store import SeasonMatch, StandingRow
 
+
 def create_test_match(home_id: int, away_id: int, home_score: int, away_score: int) -> SeasonMatch:
     return SeasonMatch(
         matchday=1,
@@ -45,9 +46,9 @@ def standing(
 
 def test_clean_sheets() -> None:
     matches = [
-        create_test_match(1, 2, 2, 0),  
-        create_test_match(3, 4, 0, 0),  
-        create_test_match(5, 6, 1, 2),  
+        create_test_match(1, 2, 2, 0),
+        create_test_match(3, 4, 0, 0),
+        create_test_match(5, 6, 1, 2),
     ]
     assert calculate_clean_sheets(matches) == {1: 1, 3: 1, 4: 1, 5: 0, 6: 0}
 

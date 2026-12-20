@@ -462,4 +462,3 @@ def read_available_seasons(session: Session, competition_id: int) -> list[int]:
         .order_by(desc(Match.season))
     )
     return list(session.execute(statement).scalars())
-

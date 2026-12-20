@@ -1,8 +1,8 @@
 from __future__ import annotations
- 
+
 from dataclasses import dataclass
 from typing import Iterable
- 
+
 from app.store.football_store import SeasonMatch, StandingRow
 
 
@@ -43,16 +43,18 @@ class MatchStatsRow:
     biggest_win: str = "-"
     biggest_win_by: int = -1
     biggest_loss: str = "-"
-    biggest_loss_by: int =-1
+    biggest_loss_by: int = -1
 
 
 def average(total: int, count: int) -> float:
     return total / count if count else 0.0
 
 
-def calculate_clean_sheets(matches:Iterable[SeasonMatch]) -> dict[int,int]:
-    count: dict[int,int] = {}
-    for match in matches: 
+def calculate_clean_sheets(matches: Iterable[SeasonMatch]) -> dict[int, int]:
+    count: dict[int, int] = {}
+    count.setdefault(match.home_team_id, 0)
+    count.setdefault(match.away_team_id, 0)
+    for match in matches:
         if match.away_score == 0:
             count[match.home_team_id] = count.get(match.home_team_id, 0) + 1
         if match.home_score == 0:
@@ -60,7 +62,7 @@ def calculate_clean_sheets(matches:Iterable[SeasonMatch]) -> dict[int,int]:
     return count
 
 
-def calculate_by_home_away(matches:Iterable[SeasonMatch]) -> dict[int, MatchStatsRow]:
+def calculate_by_home_away(matches: Iterable[SeasonMatch]) -> dict[int, MatchStatsRow]:
     total: dict[int, MatchStatsRow] = {}
     for match in matches:
         margin = match.home_score - match.away_score
@@ -79,34 +81,28 @@ def calculate_by_home_away(matches:Iterable[SeasonMatch]) -> dict[int, MatchStat
         if margin > 0:
             if margin > home.biggest_win_by:
                 home.biggest_win_by = margin
-                home.biggest_win = (
-                    f"{match.home_score}-{match.away_score} vs "
-                    f"{match.away_team} (H)"
-                    )
+                home.biggest_win = f"{match.home_score}-{match.away_score} vs {match.away_team} (H)"
             if margin > away.biggest_loss_by:
                 away.biggest_loss_by = margin
                 away.biggest_loss = (
-                    f"{match.away_score}-{match.home_score} vs "
-                    f"{match.home_team} (A)"
+                    f"{match.away_score}-{match.home_score} vs {match.home_team} (A)"
                 )
 
         elif margin < 0:
             if -margin > home.biggest_loss_by:
                 home.biggest_loss_by = -margin
                 home.biggest_loss = (
-                    f"{match.home_score}-{match.away_score} vs "
-                    f"{match.away_team} (H)"
+                    f"{match.home_score}-{match.away_score} vs {match.away_team} (H)"
                 )
             if -margin > away.biggest_win_by:
                 away.biggest_win_by = -margin
-                away.biggest_win = (
-                    f"{match.away_score}-{match.home_score} vs "
-                    f"{match.home_team} (A)"
-                )
+                away.biggest_win = f"{match.away_score}-{match.home_score} vs {match.home_team} (A)"
     return total
 
 
-def calculate_stats(standings: Iterable[StandingRow], matches: Iterable[SeasonMatch]) -> list[StatsRow]:
+def calculate_stats(
+    standings: Iterable[StandingRow], matches: Iterable[SeasonMatch]
+) -> list[StatsRow]:
     match_rows = list(matches)
     clean_sheets = calculate_clean_sheets(match_rows)
     venue_stats = calculate_by_home_away(match_rows)
@@ -142,7 +138,3 @@ def calculate_stats(standings: Iterable[StandingRow], matches: Iterable[SeasonMa
         team_stats.append(stats)
 
     return team_stats
-
-
-
-

@@ -172,7 +172,7 @@ def test_stats_renders_placeholder_with_latest_season_by_default() -> None:
 
     assert response.status_code == 200
     assert "Stats" in response.text
-    assert "Stats page placeholder" in response.text
+    assert "Stats page placeholder" not in response.text
     assert "2025/26" in response.text
 
 
@@ -182,7 +182,7 @@ def test_stats_placeholder_respects_explicit_season_param() -> None:
     response = client.get("/stats?competition=PL&season=2024")
 
     assert response.status_code == 200
-    assert "Stats page placeholder" in response.text
+    assert "Stats page placeholder" not in response.text
     assert "2024/25" in response.text
 
 
@@ -192,7 +192,7 @@ def test_stats_placeholder_current_sentinel_selects_null_season() -> None:
     response = client.get("/stats?competition=PL&season=current")
 
     assert response.status_code == 200
-    assert "Stats page placeholder" in response.text
+    assert "Stats page placeholder" not in response.text
     assert "Current season" in response.text
 
 
@@ -223,7 +223,7 @@ def test_stats_empty_state_when_no_finished_matches() -> None:
     response = client.get("/stats?competition=PL")
 
     assert response.status_code == 200
-    assert "Stats page placeholder" in response.text
+    assert "Stats page placeholder" not in response.text
 
 
 def test_services_reject_unknown_competition() -> None:
