@@ -51,9 +51,9 @@
                     <span class="truncate">{{ row.team_name }}</span>
                   </a>
                 </td>
-                <td class="text-muted-foreground">{{ row.matches_played }}</td>
-                <td class="text-muted-foreground max-md:hidden">{{ row.average_goals_scored | round(2) }}</td>
-                <td class="text-muted-foreground max-md:hidden">{{ row.average_goals_conceded | round(2) }}</td>
+                <td class="text-muted-foreground">{{ row.match_count}}</td>
+                <td class="text-muted-foreground max-md:hidden">{{ row.avg_gf | round(2) }}</td>
+                <td class="text-muted-foreground max-md:hidden">{{ row.avg_gc | round(2) }}</td>
                 <td class="text-muted-foreground">{{ row.clean_sheets }}</td>
                 <td class="max-sm:hidden">
                   <span class="inline-flex min-w-9 justify-center rounded-md bg-secondary px-2 py-1 font-semibold tabular-nums text-secondary-foreground">{{ row.wins }} / {{ row.draws }} / {{ row.losses }}</span>

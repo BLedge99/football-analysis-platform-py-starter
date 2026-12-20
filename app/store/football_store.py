@@ -342,7 +342,7 @@ def read_standings_for_season(
         .scalar_subquery()
     )
     statement = (
-        _standings_select()
+        standings_select()
         .where(
             and_(
                 StandingsSnapshot.competition_id == competition_id,

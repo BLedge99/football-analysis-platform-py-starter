@@ -16,7 +16,7 @@ class StatsRow:
     match_count: int
     avg_gf: float
     avg_gc: float
-    clean_sheeets: int
+    clean_sheets: int
     wins: int
     draws: int
     losses: int
@@ -48,9 +48,9 @@ def calculate_stats(standings: Iterable[StandingRow], matches: Iterable[SeasonMa
             team_tla=row.team_tla,
             crest=row.crest,
             position=row.position,
-            matches_played=row.played_games,
-            average_goals_scored=average(row.goals_for, row.played_games),
-            average_goals_conceded=average(row.goals_against, row.played_games),
+            match_count=row.played_games,
+            avg_gf=average(row.goals_for, row.played_games),
+            avg_gc=average(row.goals_against, row.played_games),
             clean_sheets=clean_sheets.get(row.team_id, 0),
             wins=row.won,
             draws=row.draw,
