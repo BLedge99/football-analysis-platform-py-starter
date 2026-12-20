@@ -125,10 +125,10 @@ def test_no_standings() -> None:
 def test_biggest_win() -> None:
 
     matches = [
-    create_test_match(1, 2, 2, 0),
-    create_test_match(1, 3, 3, 2),
-    create_test_match(1, 4, 0, 3),
-    create_test_match(4, 1, 4, 2),
+        create_test_match(1, 2, 2, 0),
+        create_test_match(1, 3, 3, 2),
+        create_test_match(1, 4, 0, 3),
+        create_test_match(4, 1, 4, 2),
     ]
 
     result_dict = calculate_by_home_away(matches)
@@ -170,6 +170,6 @@ def test_average_home_away_goals() -> None:
     rows = calculate_stats(standings, matches)
 
     assert rows[0].avg_a_gf == 1.0
-    assert rows[0].avg_a_gc == 1.0    
+    assert rows[0].avg_a_gc == 1.0
     assert rows[0].avg_h_gf == 2.0
     assert rows[0].avg_h_gc == 1.0
