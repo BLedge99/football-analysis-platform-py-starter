@@ -150,12 +150,12 @@ def test_average_home_away_goals() -> None:
         standing(
             1,
             position=1,
-            played=3,
-            won=1,
-            draw=1,
+            played=6,
+            won=2,
+            draw=3,
             lost=1,
-            goals_for=3,
-            goals_against=3,
+            goals_for=9,
+            goals_against=6,
         )
     ]
     matches = [
