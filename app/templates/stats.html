@@ -46,7 +46,7 @@
               <tr class="border-t first:border-t-0 transition-colors hover:bg-muted/40 [&>td]:px-3 [&>td]:py-2.5 [&>td]:text-right [&>td]:tabular-nums [&>td:nth-child(2)]:text-left">
                 <td class="text-muted-foreground">{{ row.position }}</td>
                 <td>
-                  <a href="/teams/{{ row.team_id }}" class="flex min-w-0 items-center gap-2.5 font-medium underline-offset-4 hover:underline">
+                  <a href="/teams/{{ row.team_id }}/stats?competition={{ competition }}&amp;season={{ selected_season_param }}" class="flex min-w-0 items-center gap-2.5 font-medium underline-offset-4 hover:underline">
                     {{ team_crest(row.team_name, row.team_tla, row.crest, "size-5") }}
                     <span class="truncate">{{ row.team_name }}</span>
                   </a>

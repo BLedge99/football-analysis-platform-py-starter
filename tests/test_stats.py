@@ -1,4 +1,4 @@
-from app.lib.stats import calculate_stats, calculate_clean_sheets
+from app.lib.stats import calculate_clean_sheets, calculate_stats
 from app.store.football_store import SeasonMatch, StandingRow
 
 def create_test_match(home_id: int, away_id: int, home_score: int, away_score: int) -> SeasonMatch:
@@ -83,15 +83,15 @@ def test_stats() -> None:
 
     leader = rows[0]
     assert leader.team_name == "Team 2"
-    assert leader.matches_played == 2
-    assert leader.average_goals_scored == 0.5
-    assert leader.average_goals_conceded == 1.5
+    assert leader.match_count == 2
+    assert leader.avg_gf == 0.5
+    assert leader.avg_gc == 1.5
     assert leader.clean_sheets == 0
     assert (leader.wins, leader.draws, leader.losses) == (1, 1, 0)
 
     second = rows[1]
-    assert second.average_goals_scored == 1.5
-    assert second.average_goals_conceded == 0.5
+    assert second.avg_gf == 1.5
+    assert second.avg_gc == 0.5
     assert second.clean_sheets == 1
 
 
@@ -112,8 +112,8 @@ def test_no_matches() -> None:
         [],
     )
 
-    assert rows[0].average_goals_scored == 0.0
-    assert rows[0].average_goals_conceded == 0.0
+    assert rows[0].avg_gf == 0.0
+    assert rows[0].avg_gc == 0.0
     assert rows[0].clean_sheets == 0
 
 

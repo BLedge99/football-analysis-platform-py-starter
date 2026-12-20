@@ -81,6 +81,40 @@ def stats(request: Request, session: Session = Depends(get_session)):
     )
 
 
+@router.get("/teams/{team_id}/stats")
+def team_stats(team_id: int, request: Request, session: Session = Depends(get_session)):
+    competition = parse_competition(request.query_params.get("competition"))
+    season, default_to_latest = _parse_stats_season(
+        request.query_params.get("season")
+    )
+    stats_data = get_stats_data(
+        session,
+        competition,
+        season,
+        default_to_latest=default_to_latest,
+    )
+    team_row = next(
+        (row for row in stats_data["rows"] if row.team_id == team_id),
+        None,
+    )
+    return templates.TemplateResponse(
+        request,
+        "team_stats.html",
+        {
+            "page_title": team_row.team_name if team_row else "Team stats",
+            "competition": competition,
+            "competition_labels": COMPETITION_LABELS,
+            "team_stats": team_row,
+            "resolved_season": stats_data["resolvedSeason"],
+            "selected_season_param": (
+                "current"
+                if stats_data["resolvedSeason"] is None
+                else str(stats_data["resolvedSeason"])
+            ),
+        },
+    )
+
+
 def _recent_result_context(match, team_id: int) -> dict:
     result = result_for_team(match, team_id)
     played = match.home_score is not None and match.away_score is not None
