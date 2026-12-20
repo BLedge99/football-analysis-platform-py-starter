@@ -1,4 +1,4 @@
-from app.lib.stats import calculate_clean_sheets, calculate_stats
+from app.lib.stats import calculate_clean_sheets, calculate_stats, calculate_by_home_away
 from app.store.football_store import SeasonMatch, StandingRow
 
 
@@ -120,3 +120,56 @@ def test_no_matches() -> None:
 
 def test_no_standings() -> None:
     assert calculate_stats([], []) == []
+
+
+def test_biggest_win() -> None:
+
+    matches = [
+    create_test_match(1, 2, 2, 0),
+    create_test_match(1, 3, 3, 2),
+    create_test_match(1, 4, 0, 3),
+    create_test_match(4, 1, 4, 2),
+    ]
+
+    result_dict = calculate_by_home_away(matches)
+
+    assert result_dict[1].biggest_win_by == 2
+    assert result_dict[1].biggest_loss_by == 3
+    assert result_dict[2].biggest_win_by == -1
+    assert result_dict[2].biggest_loss_by == 2
+    assert result_dict[3].biggest_win_by == -1
+    assert result_dict[3].biggest_loss_by == 1
+    assert result_dict[4].biggest_win_by == 3
+    assert result_dict[4].biggest_loss_by == -1
+
+    assert result_dict[1].biggest_win == "2-0 vs Team 2 (H)"
+
+
+def test_average_home_away_goals() -> None:
+    standings = [
+        standing(
+            1,
+            position=1,
+            played=3,
+            won=1,
+            draw=1,
+            lost=1,
+            goals_for=3,
+            goals_against=3,
+        )
+    ]
+    matches = [
+        create_test_match(2, 1, 0, 1),
+        create_test_match(3, 1, 2, 2),
+        create_test_match(4, 1, 1, 0),
+        create_test_match(1, 3, 1, 1),
+        create_test_match(1, 2, 4, 1),
+        create_test_match(1, 4, 1, 1),
+    ]
+
+    rows = calculate_stats(standings, matches)
+
+    assert rows[0].avg_a_gf == 1.0
+    assert rows[0].avg_a_gc == 1.0    
+    assert rows[0].avg_h_gf == 2.0
+    assert rows[0].avg_h_gc == 1.0
