@@ -7,8 +7,15 @@ app/templates/team_stats.html - jinja template for the team_stats route, added t
 tests/test_stats.py - test file with some tests to check if the stats functions are working correctly 
 
 I also changed 5 files:
-app/services/football.py - changed the get_stats_data method so that it directly returns rows of  
+app/services/football.py - changed the get_stats_data method so that it directly returns a list of StatsRow objects rather than raw matches. 
 
+app/store/football_store.py - added a new method read_standings_for_season that takes the latest snapshot for a specified season, also added a helper method to cut down on redundant shared code between read_latest_standings and read_standings_for_season (method joins StandingsSnapshots with Team to associate data such as Team name and crest.)
+
+app/templates/stats.html - Changed empty placeholder to a table mirroring the style of standings.html that shows a league table with some of the stats generated in stats.py
+
+app/web/pages.py - Added the new route for team_stats which takes team_id and uses competition and season to find the correct StatsRow object for the team and renders the stats.
+
+tests/test_pages.py - Changed the stats page tests to assert the placeholder is not there anymore. 
 
 ## Tradeoffs
 The team_stats route is a seperate route from /stats and thus doesn't follow the exact wording of the task, however I felt this was a better tradeoff than having all the stats crammed into a single table as this looked very cluttered and out of place in the context of the clean and professional standings table. 
@@ -28,7 +35,7 @@ I would write tests for the API route rather than just for the maths of stats, a
 List any documentation, search, editor tools, or AI assistance used.
 
 I used VS Code as a code editor which includes Copilot AI Powered inline suggestions.
-I also used opencode with Hy4 flash free to aide coding, asking it for guidance and code assistance, especially with the team_stats.html template. 
+I also used opencode with Hy4 flash free to aide coding, asking it for guidance and code assistance, especially with the team_stats.html and stats.html templates. 
 I also used the following links for help and guidance:
 https://jinja.palletsprojects.com/en/stable/templates/
 https://docs.python.org/3/library/dataclasses.html
