@@ -341,16 +341,12 @@ def read_standings_for_season(
         )
         .scalar_subquery()
     )
-    statement = (
-        standings_select()
-        .where(
-            and_(
-                StandingsSnapshot.competition_id == competition_id,
-                season_filter,
-                StandingsSnapshot.captured_at == latest_nonempty_snapshot,
-            )
+    statement = standings_select().where(
+        and_(
+            StandingsSnapshot.competition_id == competition_id,
+            season_filter,
+            StandingsSnapshot.captured_at == latest_nonempty_snapshot,
         )
-        .order_by(StandingsSnapshot.position)
     )
     return [_from_mapping(StandingRow, row) for row in session.execute(statement).mappings()]
 
